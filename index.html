@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fund Administration — Organizational Structure</title>
+<style>
+  :root{
+    --blue:#0077C8;
+    --blue-dark:#004A87;
+    --navy:#0B2D4D;
+    --ink:#1B2530;
+    --gray:#5A6672;
+    --line:#DCE3EA;
+    --bg:#F5F8FB;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px 80px;}
+  header.hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--blue-dark) 55%,var(--blue) 100%);
+    color:#fff;
+    padding:64px 32px 56px;
+  }
+  header.hero .wrap{padding:0;max-width:1080px;margin:0 auto;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12px;
+    font-weight:600;
+    color:#BFDFFB;
+    margin:0 0 14px;
+  }
+  h1{font-size:38px;margin:0 0 14px;font-weight:700;letter-spacing:-0.01em;}
+  .lede{font-size:17px;color:#DCEBFA;max-width:680px;margin:0;}
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-top:40px;
+  }
+  .stat{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;
+    padding:18px 16px;
+  }
+  .stat .num{font-size:26px;font-weight:700;color:#fff;}
+  .stat .label{font-size:12.5px;color:#C9DEF3;margin-top:4px;}
+
+  section{padding:56px 0 0;}
+  h2{
+    font-size:23px;
+    margin:0 0 6px;
+    color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  .section-sub{color:var(--gray);font-size:14.5px;margin:0 0 28px;max-width:700px;}
+
+  /* Org chart */
+  .org{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:36px 24px;
+  }
+  .org-tier{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    position:relative;
+    margin-bottom:10px;
+  }
+  .org-node{
+    background:var(--blue);
+    color:#fff;
+    padding:12px 18px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14px;
+    text-align:center;
+    box-shadow:0 2px 6px rgba(0,74,135,.18);
+  }
+  .org-node.top{background:var(--navy);font-size:15px;padding:14px 26px;}
+  .org-node.sub{
+    background:#fff;
+    color:var(--navy);
+    border:1.5px solid var(--blue);
+    font-weight:600;
+    font-size:12.5px;
+    padding:9px 12px;
+  }
+  .connector{
+    width:2px;
+    height:22px;
+    background:var(--line);
+    margin:0 auto;
+  }
+  .tier-label{
+    text-align:center;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--gray);
+    margin:26px 0 12px;
+  }
+  .divisions{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+    margin-top:8px;
+  }
+  .division-col{display:flex;flex-direction:column;align-items:center;gap:8px;}
+
+  /* Service cards */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px 20px;
+  }
+  .card .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--blue);
+    background:#E8F2FC;
+    padding:4px 9px;
+    border-radius:5px;
+    margin-bottom:12px;
+  }
+  .card h3{font-size:16px;margin:0 0 8px;color:var(--navy);}
+  .card ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--gray);}
+  .card ul li{margin-bottom:4px;}
+
+  /* Segment pills */
+  .pillgrid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+  }
+  .pill{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--blue);
+    border-radius:8px;
+    padding:14px 16px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .pill span{
+    display:block;
+    font-weight:400;
+    color:var(--gray);
+    font-size:12px;
+    margin-top:3px;
+  }
+
+  /* Industries strip */
+  .industries{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .industry-chip{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:9px 16px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--blue-dark);
+  }
+
+  /* Lifecycle */
+  .lifecycle{
+    display:flex;
+    align-items:stretch;
+    gap:0;
+    overflow-x:auto;
+  }
+  .lc-step{
+    flex:1;
+    min-width:150px;
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:18px 16px;
+    position:relative;
+  }
+  .lc-step:not(:last-child)::after{
+    content:"→";
+    position:absolute;
+    right:-14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--blue);
+    font-weight:700;
+    z-index:2;
+  }
+  .lc-step .n{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;height:22px;
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .lc-step h4{margin:0 0 6px;font-size:13.5px;color:var(--navy);}
+  .lc-step p{margin:0;font-size:12px;color:var(--gray);}
+
+  footer{
+    margin-top:64px;
+    padding:28px 0;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--gray);
+  }
+  footer a{color:var(--blue-dark);}
+
+  @media(max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .divisions{grid-template-columns:repeat(3,1fr);}
+    .cards{grid-template-columns:repeat(1,1fr);}
+    .pillgrid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Fund Administration — Operating Model</p>
+    <h1>Global Fund Administration Structure</h1>
+    <p class="lede">An organizational blueprint for a full-service fund administration business — front, middle and back office, investor services, reporting and technology — modeled on the structure of the industry's largest independent fund administrator, SS&amp;C Technologies (ssctech.com).</p>
+    <div class="stats">
+      <div class="stat"><div class="num">23,000+</div><div class="label">Clients served globally</div></div>
+      <div class="stat"><div class="num">29,000+</div><div class="label">Employees worldwide</div></div>
+      <div class="stat"><div class="num">$45T+</div><div class="label">Assets run on the platform</div></div>
+      <div class="stat"><div class="num">100+ / 35+</div><div class="label">Cities / countries with a presence</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>Organizational Structure</h2>
+    <p class="section-sub">A fund administrator is organized around the fund's operational lifecycle rather than a single department — each division owns one link in the chain from trade to investor statement.</p>
+    <div class="org">
+      <div class="org-tier">
+        <div class="org-node top">Fund Administration — Executive Leadership</div>
+      </div>
+      <div class="connector"></div>
+      <div class="org-tier">
+        <div class="org-node">Client &amp; Industry Groups</div>
+        <div class="org-node">Global Operations</div>
+        <div class="org-node">Technology Platform</div>
+      </div>
+      <div class="tier-label">Core Operating Divisions</div>
+      <div class="divisions">
+        <div class="division-col">
+          <div class="org-node sub">Front Office</div>
+        </div>
+        <div class="division-col">
+          <div class="org-node sub">Middle Office</div>
+        </div>
+        <div class="division-col">
+          <div class="org-node sub">Back Office /<br>Fund Accounting</div>
+        </div>
+        <div class="division-col">
+          <div class="org-node sub">Investor Services</div>
+        </div>
+        <div class="division-col">
+          <div class="org-node sub">Reporting &amp;<br>Regulatory</div>
+        </div>
+        <div class="division-col">
+          <div class="org-node sub">Shadow<br>Administration</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Service Lines</h2>
+    <p class="section-sub">Each division delivers a distinct set of operational and technology-enabled services across the fund's lifecycle.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Front Office</span>
+        <h3>Trading &amp; Portfolio Management Support</h3>
+        <ul>
+          <li>Order, execution &amp; portfolio management systems (OMS/EMS/PMS)</li>
+          <li>CRM for manager-investor relationships</li>
+          <li>Electronic trade capture</li>
+          <li>Web access to daily/monthly P&amp;L and analytics</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Middle Office</span>
+        <h3>Trade Support &amp; Operations</h3>
+        <ul>
+          <li>Trade support and reconciliations</li>
+          <li>Corporate actions processing</li>
+          <li>Collateral management</li>
+          <li>Multi-asset class support, incl. syndicated bank debt</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Back Office</span>
+        <h3>Fund Accounting</h3>
+        <ul>
+          <li>Portfolio accounting, valuations &amp; reconciliation</li>
+          <li>Daily/monthly NAV calculation</li>
+          <li>P&amp;L allocation to investors</li>
+          <li>Financial statement &amp; tax preparation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Investor Services</span>
+        <h3>Transfer Agency &amp; Registry</h3>
+        <ul>
+          <li>KYC / AML checks and investor onboarding</li>
+          <li>Subscriptions &amp; redemptions processing</li>
+          <li>Share / partner register maintenance</li>
+          <li>Investor inquiry &amp; communications support</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Reporting &amp; Regulatory</span>
+        <h3>Compliance &amp; Analytics</h3>
+        <ul>
+          <li>Regulatory reporting (AIFMD, Form PF, etc.)</li>
+          <li>ESG reporting</li>
+          <li>Risk &amp; performance analytics</li>
+          <li>Client &amp; auditor web portal access</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Shadow Administration</span>
+        <h3>Independent Oversight</h3>
+        <ul>
+          <li>Parallel books &amp; records vs. primary administrator</li>
+          <li>Operational assurance without added internal infrastructure</li>
+          <li>Independent NAV validation</li>
+          <li>Governance &amp; control support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fund Lifecycle Workflow</h2>
+    <p class="section-sub">How a transaction moves through the operating divisions, from trade to investor statement.</p>
+    <div class="lifecycle">
+      <div class="lc-step"><div class="n">1</div><h4>Trade Execution</h4><p>Front office captures and books the trade via OMS/EMS.</p></div>
+      <div class="lc-step"><div class="n">2</div><h4>Trade Support</h4><p>Middle office confirms, reconciles and processes corporate actions.</p></div>
+      <div class="lc-step"><div class="n">3</div><h4>Fund Accounting</h4><p>Back office posts activity, reconciles the books and strikes NAV.</p></div>
+      <div class="lc-step"><div class="n">4</div><h4>Investor Activity</h4><p>Investor services processes subscriptions, redemptions and KYC/AML.</p></div>
+      <div class="lc-step"><div class="n">5</div><h4>Reporting</h4><p>Financial statements, tax filings and regulatory reports are prepared.</p></div>
+      <div class="lc-step"><div class="n">6</div><h4>Client Delivery</h4><p>NAVs, statements and analytics are published via client web portal.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Client Segments Served</h2>
+    <p class="section-sub">Fund types supported under a single administration platform.</p>
+    <div class="pillgrid">
+      <div class="pill">Hedge Funds<span>Global 24/7, multi-asset support</span></div>
+      <div class="pill">Private Equity &amp; Private Markets<span>Complex, illiquid structures</span></div>
+      <div class="pill">Family Offices<span>Consolidated multi-entity reporting</span></div>
+      <div class="pill">Fund of Funds<span>Look-through &amp; allocation reporting</span></div>
+      <div class="pill">Hybrid / Infrastructure Funds<span>Blended liquid + illiquid strategies</span></div>
+      <div class="pill">Registered Funds<span>Mutual funds, ETFs, CITs, closed-end funds</span></div>
+      <div class="pill">Retail Alternatives<span>Distribution &amp; compliance-ready ops</span></div>
+      <div class="pill">Managed Accounts<span>Segregated, customized reporting</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Industries Served</h2>
+    <p class="section-sub">A fund administration business typically sits inside a broader financial-services platform spanning these end markets.</p>
+    <div class="industries">
+      <span class="industry-chip">Asset Management</span>
+      <span class="industry-chip">Banking</span>
+      <span class="industry-chip">Hedge Funds</span>
+      <span class="industry-chip">Private Markets</span>
+      <span class="industry-chip">Insurance</span>
+      <span class="industry-chip">Retirement</span>
+      <span class="industry-chip">Wealth Management</span>
+      <span class="industry-chip">Healthcare (adjacent line of business)</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technology Platform</h2>
+    <p class="section-sub">The operating divisions run on a proprietary, owned technology stack rather than third-party software — a defining feature of the SS&amp;C model.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Core Platform</span>
+        <h3>Unified Fund Admin System</h3>
+        <ul>
+          <li>Integrates fund accounting + financial operations</li>
+          <li>AI-assisted NAV component processing</li>
+          <li>Straight-through processing with audit trail</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Automation</span>
+        <h3>Intelligent Automation Layer</h3>
+        <ul>
+          <li>Reduces reliance on spreadsheets / manual workflow</li>
+          <li>Robotic process automation for repetitive tasks</li>
+          <li>Data harmonization across systems</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Client Access</span>
+        <h3>Web Portal &amp; Data Access</h3>
+        <ul>
+          <li>On-demand data access for clients &amp; auditors</li>
+          <li>Customizable reporting for internal teams and LPs</li>
+          <li>System integrations with downstream platforms</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Structure adapted from the public organization of SS&amp;C Technologies as described on
+    <a href="https://www.ssctech.com/" target="_blank" rel="noopener">ssctech.com</a>,
+    <a href="https://www.ssctech.com/solutions/fund-administration" target="_blank" rel="noopener">ssctech.com/solutions/fund-administration</a>,
+    and <a href="https://www.ssctech.com/industry/hedge-fund/hedge-fund-administration" target="_blank" rel="noopener">ssctech.com/industry/hedge-fund/hedge-fund-administration</a>.
+    For illustrative / planning purposes only.
+  </footer>
+
+</div>
+</body>
+</html>

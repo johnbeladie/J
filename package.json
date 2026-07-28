@@ -1,0 +1,11 @@
+{
+  "name": "fund-administration-structure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fund administration organizational structure — static site, modeled on SS&C Technologies' operating structure.",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site — nothing to build'",
+    "start": "npx serve ."
+  }
+}
